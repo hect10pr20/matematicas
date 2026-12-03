@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha interactiva | Ecuaciones cuadráticas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --morado: #8154D9;
+    --morado-claro: #B99AF5;
+    --fondo: #F4F1FA;
+    --blanco: #FFFFFF;
+    --texto: #29243A;
+    --gris: #777184;
+    --verde: #36A879;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+/* NAVEGACIÓN */
+
+header {
+    background: #211936;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--morado-claro);
+}
+
+.menu {
+    display: flex;
+    gap: 25px;
+}
+
+.menu a {
+    color: #D8D0E8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.menu a:hover {
+    color: var(--morado-claro);
+}
+
+/* PORTADA */
+
+.hero {
+    padding: 90px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #30204D, #7651BD);
+    color: white;
+}
+
+.etiqueta {
+    display: inline-block;
+    border: 1px solid #CBB5F8;
+    border-radius: 30px;
+    padding: 7px 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #D5C0FF;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #E5DDF3;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: white;
+    color: #58369A;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.boton:hover {
+    transform: translateY(-4px);
+    background: #E9DFFF;
+}
+
+/* SECCIONES */
+
+section {
+    padding: 75px 22px;
+}
+
+.contenedor {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.encabezado small {
+    color: var(--morado);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.encabezado h2 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.encabezado p {
+    color: var(--gris);
+}
+
+/* TARJETAS */
+
+.tarjeta {
+    background: white;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 5px 20px #30204D0D;
+    border: 1px solid #E8E1F4;
+}
+
+.tarjeta h3 {
+    color: var(--morado);
+    margin-bottom: 12px;
+}
+
+.tarjeta p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.numero {
+    color: var(--morado);
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* ESQUEMA */
+
+.esquema {
+    background: #EEE8FA;
+}
+
+.esquema-principal {
+    background: #6340A7;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    border-radius: 15px;
+    max-width: 450px;
+    margin: auto;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.flecha {
+    text-align: center;
+    color: var(--morado);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.esquema-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.esquema-item {
+    background: white;
+    text-align: center;
+    padding: 22px;
+    border-radius: 12px;
+    border-bottom: 4px solid var(--morado);
+}
+
+.esquema-item strong {
+    display: block;
+    color: var(--morado);
+    font-size: 25px;
+}
+
+/* FORMULA */
+
+.formula {
+    background: #F0EAFB;
+    text-align: center;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 25px 0;
+}
+
+.formula strong {
+    color: #6540A7;
+    font-size: clamp(24px, 5vw, 38px);
+}
+
+/* EJEMPLOS */
+
+.ejemplos {
+    background: white;
+}
+
+.procedimiento {
+    background: #F7F4FC;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.procedimiento p {
+    margin: 8px 0;
+}
+
+.paso {
+    color: var(--morado);
+    font-weight: bold;
+}
+
+/* EJERCICIOS */
+
+.ejercicios {
+    background: #EEE8FA;
+}
+
+.ejercicio {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--morado);
+}
+
+.ejercicio input {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #CFC3E6;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--morado);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+button:hover {
+    background: #603BA8;
+}
+
+.resultado {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* CONVIVENCIA */
+
+.convivencia {
+    background: linear-gradient(135deg, #30204D, #6340A7);
+    color: white;
+}
+
+.convivencia .encabezado small {
+    color: #D5C0FF;
+}
+
+.convivencia .encabezado p {
+    color: #E5DDF3;
+}
+
+.situacion {
+    background: white;
+    color: var(--texto);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.situacion h3 {
+    color: var(--morado);
+    margin-bottom: 15px;
+}
+
+.respuesta {
+    margin-top: 20px;
+    padding: 18px;
+    background: #F0EAFB;
+    border-radius: 10px;
+}
+
+/* PIE */
+
+footer {
+    background: #211936;
+    color: #D8D0E8;
+    padding: 30px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.volver {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--morado);
+    color: white;
+    text-decoration: none;
+    padding: 12px 17px;
+    border-radius: 50%;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .grid,
+    .esquema-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .encabezado h2 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <a href="#inicio" class="logo">MATE<span>+</span></a>
+
+    <div class="menu">
+        <a href="#esquema">Esquema</a>
+        <a href="#teoria">Teoría</a>
+        <a href="#ejemplos">Ejemplos</a>
+        <a href="#ejercicios">Ejercicios</a>
+        <a href="#convivencia">Convivencia</a>
+    </div>
+</nav>
+</header>
+
+<main>
+
+<!-- PORTADA -->
+
+<section class="hero" id="inicio">
+    <div class="contenedor">
+        <span class="etiqueta">MATEMÁTICAS • APRENDIZAJE INTERACTIVO</span>
+
+        <h1>Ecuaciones <span>cuadráticas</span></h1>
+
+        <p>
+            Descubre cómo se representan, cuáles son sus elementos,
+            cómo resolverlas y cómo podemos aplicar las matemáticas
+            a situaciones de la vida cotidiana.
+        </p>
+
+        <a href="#esquema" class="boton">Comenzar aprendizaje</a>
+    </div>
+</section>
+
+<!-- ESQUEMA -->
+
+<section class="esquema" id="esquema">
+<div class="contenedor">
+
+    <div class="encabezado">
+        <small>01 / REPRESENTACIÓN</small>
+        <h2>Esquema de una ecuación cuadrática</h2>
+        <p>Conoce la estructura y los elementos que la componen.</p>
+    </div>
+
+    <div class="esquema-principal">
+        ECUACIÓN CUADRÁTICA
+    </div>
+
+    <div class="flecha">↓</div>
+
+    <div class="esquema-grid">
+        <div class="esquema-item">
+            <strong>ax²</strong>
+            Término cuadrático
+        </div>
+
+        <div class="esquema-item">
+            <strong>bx</strong>
+            Término lineal
+        </div>
+
+        <div class="esquema-item">
+            <strong>c</strong>
+            Término independiente
+        </div>
+    </div>
+
+    <div class="flecha">↓</div>
+
+    <div class="esquema-principal">
+        Soluciones: valores de x
+    </div>
+
+</div>
+</section>
+
+<!-- TEORÍA -->
+
+<section id="teoria">
+<div class="contenedor">
+
+    <div class="encabezado">
+        <small>02 / CONCEPTOS</small>
+        <h2>Forma general</h2>
+        <p>La expresión matemática que representa una ecuación de segundo grado.</p>
+    </div>
+
+    <div class="formula">
+        <strong>ax² + bx + c = 0</strong>
+    </div>
+
+    <p style="text-align:center;color:#777184;margin-bottom:30px;">
+        Donde a, b y c son números reales y a debe ser diferente de cero.
+    </p>
+
+    <div class="grid">
+
+        <article class="tarjeta">
+            <div class="numero">a</div>
+            <h3>Coeficiente cuadrático</h3>
+            <p>
+                Multiplica a x². Determina la apertura y orientación
+                de la parábola. Nunca puede ser cero.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="numero">b</div>
+            <h3>Coeficiente lineal</h3>
+            <p>
+                Multiplica a x. Influye en la posición del vértice
+                y en la ubicación de la parábola.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="numero">c</div>
+            <h3>Término independiente</h3>
+            <p>
+                Es el número que no tiene variable. Representa
+                el punto donde la parábola cruza el eje vertical.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="tarjeta" style="margin-top:25px;">
+        <h3>¿Qué significa resolver una ecuación cuadrática?</h3>
+        <p>
+            Consiste en encontrar los valores de x que hacen
+            que la igualdad sea verdadera. Dependiendo de la
+            ecuación, puede haber dos soluciones reales distintas,
+            una solución real doble o ninguna solución real.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- EJEMPLOS -->
+
+<section class="ejemplos" id="ejemplos">
+<div class="contenedor">
+
+    <div class="encabezado">
+        <small>03 / APRENDIZAJE</small>
+        <h2>Tres ejemplos</h2>
+        <p>Identifica los coeficientes en diferentes ecuaciones.</p>
+    </div>
+
+    <div class="grid">
+
+        <article class="tarjeta">
+            <div class="numero">01</div>
+            <h3>x² + 5x + 6 = 0</h3>
+            <p><b>a = 1</b></p>
+            <p><b>b = 5</b></p>
+            <p><b>c = 6</b></p>
+            <div class="procedimiento">
+                Soluciones: x = -2 y x = -3
+            </div>
+        </article>
+
+        <article class="tarjeta">
+            <div class="numero">02</div>
+            <h3>2x² - 4x - 6 = 0</h3>
+            <p><b>a = 2</b></p>
+            <p><b>b = -4</b></p>
+            <p><b>c = -6</b></p>
+            <div class="procedimiento">
+                Soluciones: x = 3 y x = -1
+            </div>
+        </article>
+
+        <article class="tarjeta">
+            <div class="numero">03</div>
+            <h3>3x² + 6x + 3 = 0</h3>
+            <p><b>a = 3</b></p>
+            <p><b>b = 6</b></p>
+            <p><b>c = 3</b></p>
+            <div class="procedimiento">
+                Solución doble: x = -1
+            </div>
+        </article>
+
+    </div>
+
+</div>
+</section>
+
+<!-- EJERCICIOS RESUELTOS -->
+
+<section>
+<div class="contenedor">
+
+    <div class="encabezado">
+        <small>04 / PROCEDIMIENTOS</small>
+        <h2>Tres ejercicios resueltos</h2>
+        <p>Observa paso a paso cómo se resuelven las ecuaciones.</p>
+    </div>
+
+    <article class="tarjeta" style="margin-bottom:20px;">
+        <h3>Ejercicio 1: x² - 5x + 6 = 0</h3>
+
+        <div class="procedimiento">
+            <p class="paso">Paso 1. Identificar los coeficientes</p>
+            <p>a = 1, b = -5, c = 6</p>
+
+            <p class="paso">Paso 2. Factorizar</p>
+            <p>(x - 2)(x - 3) = 0</p>
+
+            <p class="paso">Paso 3. Igualar cada factor a cero</p>
+            <p>x - 2 = 0 → x = 2</p>
+            <p>x - 3 = 0 → x = 3</p>
+
+            <p class="paso">Resultado</p>
+            <b>x = 2 y x = 3</b>
+        </div>
+    </article>
+
+    <article class="tarjeta" style="margin-bottom:20px;">
+        <h3>Ejercicio 2: x² + 4x + 3 = 0</h3>
+
+        <div class="procedimiento">
+            <p class="paso">Paso 1. Identificar los coeficientes</p>
+            <p>a = 1, b = 4, c = 3</p>
+
+            <p class="paso">Paso 2. Factorizar</p>
+            <p>(x + 1)(x + 3) = 0</p>
+
+            <p class="paso">Paso 3. Resolver</p>
+            <p>x + 1 = 0 → x = -1</p>
+            <p>x + 3 = 0 → x = -3</p>
+
+            <p class="paso">Resultado</p>
+            <b>x = -1 y x = -3</b>
+        </div>
+    </article>
+
+    <article class="tarjeta">
+        <h3>Ejercicio 3: x² - 6x + 9 = 0</h3>
+
+        <div class="procedimiento">
+            <p class="paso">Paso 1. Identificar los coeficientes</p>
+            <p>a = 1, b = -6, c = 9</p>
+
+            <p class="paso">Paso 2. Factorizar</p>
+            <p>(x - 3)(x - 3) = 0</p>
+
+            <p class="paso">Paso 3. Resolver</p>
+            <p>x - 3 = 0 → x = 3</p>
+
+            <p class="paso">Resultado</p>
+            <b>x = 3 (raíz doble)</b>
+        </div>
+    </article>
+
+</div>
+</section>
+
+<!-- INTERACTIVIDAD -->
+
+<section class="ejercicios" id="ejercicios">
+<div class="contenedor">
+
+    <div class="encabezado">
+        <small>05 / PON A PRUEBA TUS CONOCIMIENTOS</small>
+        <h2>Ejercicios interactivos</h2>
+        <p>Escribe los coeficientes correctos y comprueba tus respuestas.</p>
+    </div>
+
+    <div class="ejercicio">
+        <h3>Pregunta 1</h3>
+        <p>En la ecuación 4x² + 7x - 9 = 0, ¿cuánto vale a?</p>
+        <input type="number" id="r1" placeholder="Escribe tu respuesta">
+        <br>
+        <button onclick="comprobar('r1',4,'resultado1')">Comprobar</button>
+        <p class="resultado" id="resultado1"></p>
+    </div>
+
+    <div class="ejercicio">
+        <h3>Pregunta 2</h3>
+        <p>En la ecuación 2x² - 8x + 5 = 0, ¿cuánto vale b?</p>
+        <input type="number" id="r2" placeholder="Escribe tu respuesta">
+        <br>
+        <button onclick="comprobar('r2',-8,'resultado2')">Comprobar</button>
+        <p class="resultado" id="resultado2"></p>
+    </div>
+
+    <div class="ejercicio">
+        <h3>Pregunta 3</h3>
+        <p>En la ecuación 3x² + 2x - 7 = 0, ¿cuánto vale c?</p>
+        <input type="number" id="r3" placeholder="Escribe tu respuesta">
+        <br>
+        <button onclick="comprobar('r3',-7,'resultado3')">Comprobar</button>
+        <p class="resultado" id="resultado3"></p>
+    </div>
+
+</div>
+</section>
+
+<!-- CONVIVENCIA PACÍFICA -->
+
+<section class="convivencia" id="convivencia">
+<div class="contenedor">
+
+    <div class="encabezado">
+        <small>06 / MATEMÁTICAS EN LA VIDA COTIDIANA</small>
+        <h2>Situación: convivencia pacífica</h2>
+        <p>Aplicando las ecuaciones cuadráticas para organizar actividades comunitarias.</p>
+    </div>
+
+    <div class="situacion">
+
+        <h3>Organización de un mural por la paz</h3>
+
+        <p>
+            Un grupo de estudiantes quiere elaborar un mural
+            rectangular para promover el respeto y la convivencia
+            pacífica. Su área será de 24 metros cuadrados.
+            Se decidió que el largo mida 2 metros más que el ancho.
+        </p>
+
+        <br>
+
+        <b>Pregunta: ¿Cuáles deben ser las dimensiones del mural?</b>
+
+        <div class="respuesta">
+
+            <h3>Solución paso a paso</h3>
+
+            <p>
+                1. Representamos el ancho con x.
+            </p>
+
+            <p>
+                2. El largo será x + 2.
+            </p>
+
+            <p>
+                3. Utilizamos la fórmula del área:
+            </p>
+
+            <p><b>x(x + 2) = 24</b></p>
+
+            <p>
+                4. Desarrollamos:
+            </p>
+
+            <p><b>x² + 2x - 24 = 0</b></p>
+
+            <p>
+                5. Factorizamos:
+            </p>
+
+            <p><b>(x + 6)(x - 4) = 0</b></p>
+
+            <p>
+                6. Obtenemos las soluciones:
+            </p>
+
+            <p>x = -6 y x = 4</p>
+
+            <p>
+                Como una medida no puede ser negativa,
+                utilizamos x = 4.
+            </p>
+
+            <br>
+
+            <h3>Resultado final</h3>
+
+            <p>
+                Ancho: <b>4 metros</b>
+            </p>
+
+            <p>
+                Largo: <b>6 metros</b>
+            </p>
+
+            <p>
+                Área: 4 × 6 = <b>24 m²</b>
+            </p>
+
+        </div>
+
+        <div class="respuesta" style="margin-top:20px;">
+            <h3>Relación con la convivencia pacífica</h3>
+            <p>
+                El mural puede representar valores como el respeto,
+                la igualdad, el diálogo y la solidaridad. Para
+                construirlo, los estudiantes deben organizarse,
+                escuchar diferentes ideas y colaborar sin generar
+                conflictos. Así, las matemáticas ayudan a planificar
+                una actividad que fortalece la convivencia escolar.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+    <h3>MATE+ | Ecuaciones cuadráticas</h3>
+    <p>Aprender matemáticas también es aprender a resolver problemas.</p>
+    <p style="margin-top:10px;">Proyecto educativo · 2026</p>
+</footer>
+
+<a href="#inicio" class="volver">↑</a>
+
+<script>
+function comprobar(id, respuesta, resultadoId) {
+
+    let valor = document.getElementById(id).value;
+    let resultado = document.getElementById(resultadoId);
+
+    if (valor === "") {
+        resultado.style.color = "#D18B24";
+        resultado.textContent = "Escribe una respuesta primero.";
+        return;
+    }
+
+    if (Number(valor) === respuesta) {
+        resultado.style.color = "#27966C";
+        resultado.textContent = "¡Correcto! Muy bien.";
+    } else {
+        resultado.style.color = "#D34F5F";
+        resultado.textContent = "Incorrecto. Inténtalo nuevamente.";
+    }
+}
+</script>
+
+</body>
+</html>
